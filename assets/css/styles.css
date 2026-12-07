@@ -192,3 +192,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .checkout-extra{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
 .checkout-remove-extra{border:0;background:transparent;color:#9B4B32;text-decoration:underline;font:700 10px var(--sans);cursor:pointer;padding:2px 0}
 .checkout-remove-extra:hover{color:#6E2818}
+
+/* Fotografías de productos: quitar adornos circulares del fondo */
+.product-art:has(.product-photo)::before,
+.product-art:has(.product-photo)::after{display:none!important}

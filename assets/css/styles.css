@@ -130,3 +130,20 @@ body{padding-bottom:88px}
 @media(max-width:700px){.hero{min-height:0;padding:48px 22px 58px;gap:30px}.hero-footnote{margin-top:30px}.hero-scroll,.hero-side-note{display:none}.hero-visual{max-width:100%}.hero-image-frame{height:290px}.social-section{grid-template-columns:1fr;gap:25px;padding-top:10px;padding-bottom:65px}}
 @media(max-width:480px){.hero{padding-top:40px;padding-bottom:48px}.hero-image-frame{height:260px}.social-link{padding:14px}.home-promo{margin-top:25px}}
 html,body{max-width:100%;overflow-x:hidden}
+
+
+/* Mi pedido: contraste y legibilidad de la cabecera */
+.checkout-page .checkout-title{color:#FFF8EC}
+.checkout-page .checkout-lead{color:#D8C6AD}
+.checkout-page .checkout-back{color:#F5CC5B;background:#302011;border-color:#AC611D}
+.checkout-page .checkout-back:hover{background:#442B17;border-color:#EAB34B}
+.checkout-page .checkout-sheet-heading h2{color:#302011}
+.checkout-page .checkout-fields label{color:#583A20}
+.checkout-page .checkout-fields input:focus,
+.checkout-page .checkout-fields select:focus,
+.checkout-page .checkout-fields textarea:focus{outline:2px solid #EAB34B;outline-offset:1px}
+.checkout-page .checkout-qty button:focus-visible,
+.checkout-page .checkout-clear:focus-visible,
+.checkout-page .checkout-whatsapp:focus-visible,
+.checkout-page .checkout-back:focus-visible{outline:3px solid #AC611D;outline-offset:3px}
+.checkout-page .checkout-fields [hidden]{display:none!important}

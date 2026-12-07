@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F0E4D0">
+  <title>Mi pedido | Arepera El Sabor Criollo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/checkout.js" defer></script>
+</head>
+<body class="checkout-page">
+  <div class="announcement"><span class="pulse"></span> DOMICILIO GRATIS EN PROVENZA <span class="announcement-separator">·</span> 5:00 P. M. — 11:00 P. M.</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Volver a Arepera El Sabor Criollo"><img class="brand-logo" src="assets/images/logo-arepera.png" alt="Logo de Arepera Criolla"><span class="brand-copy"><strong>EL SABOR CRIOLLO</strong><small>AREPERA · PROVENZA</small></span></a>
+    <a class="header-cta" href="index.html#menu">Seguir comprando <span>↗</span></a>
+  </header>
+  <main class="checkout-main">
+    <a class="checkout-back" href="index.html#menu">← Volver al menú</a>
+    <h1 class="checkout-title">Tu pedido,<br>listo para disfrutar.</h1>
+    <p class="checkout-lead">Revisa lo que elegiste y completa los datos para enviarlo al restaurante.</p>
+    <section class="checkout-sheet">
+      <div class="checkout-sheet-heading"><h2>Tu selección <span id="checkout-count">(0)</span></h2><button class="checkout-clear" id="checkout-clear" type="button">Vaciar pedido</button></div>
+      <div class="checkout-items" id="checkout-items"></div>
+      <div class="checkout-subtotal"><span>Subtotal de productos con precio</span><strong id="checkout-total">$ 0</strong></div>
+      <p class="checkout-pending" id="checkout-pending" hidden>Hay productos cuyo precio debe confirmarse por WhatsApp. El restaurante confirmará el total final.</p>
+      <div class="checkout-fields">
+        <label>Tu nombre<input id="customer-name" type="text" maxlength="70" placeholder="¿Cómo te llamas?" autocomplete="name"></label>
+        <label>¿Cómo recibes tu pedido?<select id="order-method"><option value="Domicilio">Domicilio</option><option value="Recoger en el local">Recoger en el local</option></select></label>
+        <label class="full" id="address-field">Dirección de entrega<input id="customer-address" type="text" maxlength="160" placeholder="Dirección, barrio y referencia" autocomplete="street-address"></label>
+        <label class="full">Nota para el restaurante (opcional)<textarea id="order-notes" rows="3" maxlength="300" placeholder="Indicaciones, cambios o detalles..."></textarea></label>
+      </div>
+      <button class="button button-primary checkout-whatsapp" type="button" id="send-whatsapp">Enviar pedido por WhatsApp <span>↗</span></button>
+      <p class="checkout-disclaimer">El pedido se enviará cuando confirmes el mensaje desde WhatsApp. El restaurante confirmará disponibilidad, precios pendientes y domicilio.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><img class="brand-logo brand-logo-footer" src="assets/images/logo-arepera.png" alt="Logo de Arepera Criolla"><span class="brand-copy"><strong>AREPERA CRIOLLA</strong><small>EL SABOR AUTÉNTICO DE VENEZUELA</small></span></a><p>El auténtico sabor criollo.</p><span>© <span id="year"></span> AREPERA EL SABOR CRIOLLO</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

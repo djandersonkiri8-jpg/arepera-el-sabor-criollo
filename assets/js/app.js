@@ -6,7 +6,7 @@ const products = [
   {id:"chorizo-bbq",image:"assets/images/arepas/arepa-chorizo-bbq.jpg",name:"Chorizo encebollado BBQ",description:"Chorizo con cebolla en salsa barbecue.",price:8000,category:"arepas",tag:"INTENSA"},
   {id:"reina-pepiada",image:"assets/images/arepas/arepa-reina-pepiada.jpg",name:"Reina pepiada",description:"Pollo desmechado con aguacate.",price:8000,category:"arepas",tag:"TRADICIONAL"},
   {id:"jamon-queso",image:"assets/images/arepas/arepa-jamon-queso.jpg",name:"Jamón y queso",description:"Jamón cocido y queso fundido.",price:8000,category:"arepas",tag:"CLÁSICA"},
-  {id:"patacon",name:"Patacón",description:"Carne desmechada o pollo, salsas, queso, jamón y lechuga.",price:null,category:"otros",tag:"PARA COMPARTIR"},
+  {id:"patacon",image:"assets/images/comidas/patacon.jpg",name:"Patacón",description:"Carne desmechada o pollo, salsas, queso, jamón y lechuga.",price:null,category:"otros",tag:"PARA COMPARTIR"},
   {id:"salchipapa",image:"assets/images/comidas/salchipapa.png",name:"Salchipapa",description:"Papas fritas, salchicha, salsas, queso y maíz.",price:null,category:"otros",tag:"ANTOJO"},
   {id:"cocacola",name:"Coca-Cola",description:"Gaseosa clásica. Consulta presentación y disponibilidad.",price:null,category:"bebidas",tag:"CLÁSICA"},
   {id:"cocacola-zero",name:"Coca-Cola Zero",description:"Todo el sabor, sin azúcar. Consulta disponibilidad.",price:null,category:"bebidas",tag:"SIN AZÚCAR"},

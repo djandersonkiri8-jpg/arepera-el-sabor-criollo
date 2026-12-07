@@ -88,6 +88,6 @@ const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
 document.querySelector("#year").textContent=new Date().getFullYear();
-document.querySelector('#drink-suggestion').addEventListener('click',event=>{if(event.target.closest('[data-close-suggestion]')){closeDrinkSuggestion();return;}const choice=event.target.closest('[data-suggested-drink]');if(choice){const drink=products.find(item=>item.id===choice.dataset.suggestedDrink);closeDrinkSuggestion();document.querySelector('[data-category="bebidas"]').click();notify(drink.name+': consultamos disponibilidad y, si hace falta, te ayudamos a conseguirla.');}});
+document.querySelector('#drink-suggestion').addEventListener('click',event=>{if(event.target.closest('[data-close-suggestion]')){closeDrinkSuggestion();return;}const choice=event.target.closest('[data-suggested-drink]');if(choice){const drink=products.find(item=>item.id===choice.dataset.suggestedDrink);closeDrinkSuggestion();document.querySelector('[data-category="bebidas"]').click();addToCart(drink);}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrinkSuggestion();});
 renderProducts();

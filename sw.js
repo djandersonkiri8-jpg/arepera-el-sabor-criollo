@@ -10,7 +10,8 @@ const APP_SHELL = [
   "./assets/js/app.js?v=b98e23be",
   "./assets/js/checkout.js?v=5778f94a",
   "./assets/images/logo-arepera.png",
-  "./assets/images/app-icon.svg"
+  "./assets/images/app-icon.svg",
+  "./assets/images/app-icon-192.svg"
 ];
 
 self.addEventListener("install", event => {

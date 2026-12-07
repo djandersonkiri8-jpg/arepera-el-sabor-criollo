@@ -13,7 +13,7 @@ function render(){
  const items=[...cart.values()],count=items.reduce((s,p)=>s+p.quantity,0),total=items.reduce((s,p)=>s+((p.price||0)+extrasTotal(p.extras))*p.quantity,0);
  document.querySelector("#checkout-count").textContent="("+count+")";
  document.querySelector("#checkout-total").textContent=money(total);
- document.querySelector("#checkout-pending").hidden=!items.some(p=>p.price===null||p.extras?.length);
+ document.querySelector("#checkout-pending").hidden=!items.some(p=>p.price===null);
  document.querySelector("#checkout-items").innerHTML=items.length?items.map(p=>`<article class="checkout-line"><div class="checkout-line-copy"><strong>${p.name}</strong><small>${p.presentation?`Presentación/sabor: ${p.presentation} · `:""}${p.extras?.length?`<span class="checkout-extra">Adicional: ${p.extras.join(", ")} (+${money(extrasTotal(p.extras))}) <button type="button" class="checkout-remove-extra" data-remove-extra="${encodeURIComponent(p.key)}">Quitar queso</button></span> · `:""}${p.price?money(p.price+extrasTotal(p.extras)):"Precio por confirmar"}</small></div><div class="checkout-qty"><button type="button" data-key="${encodeURIComponent(p.key)}" data-change="-1" aria-label="Quitar una unidad">−</button><span>${p.quantity}</span><button type="button" data-key="${encodeURIComponent(p.key)}" data-change="1" aria-label="Agregar una unidad">+</button></div><strong class="checkout-line-total">${p.price?money((p.price+extrasTotal(p.extras))*p.quantity):"Por confirmar"}</strong></article>`).join(""):'<p class="checkout-empty">Tu pedido está vacío. Vuelve al menú para elegir tus favoritos.</p>';
  document.querySelector("#checkout-clear").hidden=!count;
  save();

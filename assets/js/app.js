@@ -29,8 +29,6 @@ const money = value => new Intl.NumberFormat("es-CO",{style:"currency",currency:
 const grid = document.querySelector("#product-grid");
 const toast = document.querySelector("#toast");
 let toastTimer;
-function showDrinkSuggestion(arepa){const modal=document.querySelector('#drink-suggestion');modal.querySelector('[data-suggestion-title]').textContent='¡'+arepa.name+' elegida!';modal.hidden=false;document.body.classList.add('dialog-open');}
-function closeDrinkSuggestion(){document.querySelector('#drink-suggestion').hidden=true;document.body.classList.remove('dialog-open');}
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
 function renderProducts(category="all"){
   const visible=products.filter(p=>category==="all"||p.category===category);
@@ -44,7 +42,7 @@ const cart=new Map();
 const cartItems=document.querySelector("#cart-items");
 function renderCart(){
   const entries=[...cart.values()];
-  document.querySelector("#cart-count").textContent="("+entries.reduce((sum,item)=>sum+item.quantity,0)+")";
+  const count=entries.reduce((sum,item)=>sum+item.quantity,0);\n  document.querySelector("#cart-count").textContent="("+count+")";\n  document.querySelector("#floating-cart-count").textContent=count;\n  document.querySelector("#floating-cart-total").textContent=money(entries.reduce((sum,item)=>sum+(item.price||0)*item.quantity,0));\n  document.querySelector("#floating-cart").classList.toggle("has-items",count>0);
   cartItems.innerHTML=entries.length?entries.map(item=>`<div class="cart-line"><div class="cart-line-copy"><strong>${item.name}</strong><small>${item.price?money(item.price):"Precio por confirmar"}</small></div><div class="quantity-control"><button type="button" data-qty="${item.id}" data-change="-1" aria-label="Quitar una unidad">−</button><span>${item.quantity}</span><button type="button" data-qty="${item.id}" data-change="1" aria-label="Agregar una unidad">+</button></div><strong class="cart-line-total">${item.price?money(item.price*item.quantity):"Por confirmar"}</strong></div>`).join(""):'<p class="cart-empty">Todavía no has agregado productos. Explora el menú y toca “Agregar al pedido”.</p>';
   const total=entries.reduce((sum,item)=>sum+(item.price||0)*item.quantity,0);
   document.querySelector("#cart-total").textContent=money(total);
@@ -59,7 +57,7 @@ grid.addEventListener("click",event=>{
   const button=event.target.closest("[data-product]");if(!button)return;
   const product=products.find(item=>item.id===button.dataset.product);if(!product)return;
   addToCart(product);
-  if(product.category==="arepas")showDrinkSuggestion(product);
+
 });
 cartItems.addEventListener("click",event=>{
   const button=event.target.closest("[data-qty]");if(!button)return;
@@ -81,13 +79,10 @@ document.querySelector("#send-whatsapp").addEventListener("click",()=>{
   const message=["¡Hola! Quiero hacer este pedido en Arepera El Sabor Criollo:","",...lines,"",`Subtotal de productos con precio: ${money(subtotal)}`,...(pending?["Hay productos con precio pendiente de confirmación."]:[]),`Nombre: ${name}`,`Entrega: ${method}`,...(method==="Domicilio"?[`Dirección: ${address}`]:[]),...(notes?[`Nota: ${notes}`]:[]),"","Quedo atento(a) a la confirmación. ¡Gracias!"].join("\n");
   window.open("https://wa.me/573162753293?text="+encodeURIComponent(message),"_blank","noopener");
 });
-renderCart();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+renderCart();\ndocument.querySelector("#floating-cart").addEventListener("click",()=>document.querySelector("#pedido").scrollIntoView({behavior:"smooth",block:"start"}));\ndocument.querySelector("[data-open-drinks]").addEventListener("click",()=>{document.querySelector("[data-category=\"bebidas\"]").click();});\nconst observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".desktop-nav");
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
 document.querySelector("#year").textContent=new Date().getFullYear();
-document.querySelector('#drink-suggestion').addEventListener('click',event=>{if(event.target.closest('[data-close-suggestion]')){closeDrinkSuggestion();return;}const choice=event.target.closest('[data-suggested-drink]');if(choice){const drink=products.find(item=>item.id===choice.dataset.suggestedDrink);closeDrinkSuggestion();document.querySelector('[data-category="bebidas"]').click();addToCart(drink);}});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrinkSuggestion();});
 renderProducts();

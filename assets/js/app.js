@@ -84,7 +84,8 @@ document.querySelector("#send-whatsapp").addEventListener("click",()=>{
   window.open("https://wa.me/573162753293?text="+encodeURIComponent(message),"_blank","noopener");
 });
 renderCart();
-document.querySelector("#floating-cart").addEventListener("click",()=>document.querySelector("#pedido").scrollIntoView({behavior:"smooth",block:"start"}));\ndocument.querySelector("[data-open-drinks]").addEventListener("click",()=>{document.querySelector("[data-category=\"bebidas\"]").click();});
+document.querySelector("#floating-cart").addEventListener("click",()=>document.querySelector("#pedido").scrollIntoView({behavior:"smooth",block:"start"}));
+document.querySelector("[data-open-drinks]").addEventListener("click",()=>{document.querySelector("[data-category=\"bebidas\"]").click();});
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".desktop-nav");

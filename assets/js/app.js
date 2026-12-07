@@ -1,11 +1,11 @@
 const products = [
-  {id:"pollo",name:"Arepa de pollo",description:"Rellena de pollo desmechado.",price:8000,category:"arepas",tag:"CLÁSICA"},
-  {id:"mechada",name:"Arepa mechada",description:"Carne de res desmechada, llena de sabor.",price:8000,category:"arepas",tag:"FAVORITA"},
-  {id:"codorniz",name:"Huevos de codorniz",description:"Huevos de codorniz con acompañamiento amarillo.",price:8000,category:"arepas",tag:"ESPECIAL"},
-  {id:"pabellon",name:"Arepa de pabellón",description:"Caraotas negras, carne mechada y queso blanco rallado.",price:10000,category:"arepas",tag:"DE LA CASA"},
-  {id:"chorizo-bbq",name:"Chorizo encebollado BBQ",description:"Chorizo con cebolla en salsa barbecue.",price:8000,category:"arepas",tag:"INTENSA"},
-  {id:"reina-pepiada",name:"Reina pepiada",description:"Pollo desmechado con aguacate.",price:8000,category:"arepas",tag:"TRADICIONAL"},
-  {id:"jamon-queso",name:"Jamón y queso",description:"Jamón cocido y queso fundido.",price:8000,category:"arepas",tag:"CLÁSICA"},
+  {id:"pollo",image:"assets/images/arepas/arepa-pollo.jpg",name:"Arepa de pollo",description:"Rellena de pollo desmechado.",price:8000,category:"arepas",tag:"CLÁSICA"},
+  {id:"mechada",image:"assets/images/arepas/arepa-mechada.jpg",name:"Arepa mechada",description:"Carne de res desmechada, llena de sabor.",price:8000,category:"arepas",tag:"FAVORITA"},
+  {id:"codorniz",image:"assets/images/arepas/arepa-codorniz.jpg",name:"Huevos de codorniz",description:"Huevos de codorniz con acompañamiento amarillo.",price:8000,category:"arepas",tag:"ESPECIAL"},
+  {id:"pabellon",image:"assets/images/arepas/arepa-pabellon.jpg",name:"Arepa de pabellón",description:"Caraotas negras, carne mechada y queso blanco rallado.",price:10000,category:"arepas",tag:"DE LA CASA"},
+  {id:"chorizo-bbq",image:"assets/images/arepas/arepa-chorizo-bbq.jpg",name:"Chorizo encebollado BBQ",description:"Chorizo con cebolla en salsa barbecue.",price:8000,category:"arepas",tag:"INTENSA"},
+  {id:"reina-pepiada",image:"assets/images/arepas/arepa-reina-pepiada.jpg",name:"Reina pepiada",description:"Pollo desmechado con aguacate.",price:8000,category:"arepas",tag:"TRADICIONAL"},
+  {id:"jamon-queso",image:"assets/images/arepas/arepa-jamon-queso.jpg",name:"Jamón y queso",description:"Jamón cocido y queso fundido.",price:8000,category:"arepas",tag:"CLÁSICA"},
   {id:"patacon",name:"Patacón",description:"Carne desmechada o pollo, salsas, queso, jamón y lechuga.",price:null,category:"otros",tag:"PARA COMPARTIR"},
   {id:"salchipapa",name:"Salchipapa",description:"Papas fritas, salchicha, salsas, queso y maíz.",price:null,category:"otros",tag:"ANTOJO"},
   {id:"cocacola",name:"Coca-Cola",description:"Gaseosa clásica. Consulta presentación y disponibilidad.",price:null,category:"bebidas",tag:"CLÁSICA"},
@@ -55,7 +55,7 @@ function renderProducts(category="all"){
   const grid=document.querySelector("#product-grid");
   if(!grid)return;
   const visible=products.filter(product=>category==="all"||product.category===category);
-  grid.innerHTML=visible.map((product,index)=>`<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art"><span class="art-label">${product.tag}</span></div><div class="product-info"><div class="product-top"><h3>${product.name}</h3><span class="product-price">${product.price?money(product.price):"Consultar"}</span></div><p>${product.description}</p><button class="add-button" data-product="${product.id}">＋ AGREGAR AL PEDIDO</button></div></article>`).join("");
+  grid.innerHTML=visible.map((product,index)=>`<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art">${product.image?`<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy">`:""}<span class="art-label">${product.tag}</span></div><div class="product-info"><div class="product-top"><h3>${product.name}</h3><span class="product-price">${product.price?money(product.price):"Consultar"}</span></div><p>${product.description}</p><button class="add-button" data-product="${product.id}">＋ AGREGAR AL PEDIDO</button></div></article>`).join("");
 }
 document.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{
   document.querySelectorAll(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false");});

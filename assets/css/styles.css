@@ -57,3 +57,14 @@ h1 em,h2 em{color:#AC611D}.hero-description,.section-intro,.product-info p,.prom
 @media(max-width:600px){.cart-panel{padding:20px 15px}.cart-line{grid-template-columns:1fr auto;gap:8px}.cart-line-total{grid-column:1/-1;text-align:left;padding-left:2px}.checkout-grid{grid-template-columns:1fr}.checkout-grid .address-field,.checkout-grid label:last-child{grid-column:auto}.cart-heading h3{font-size:24px}.cart-total-row{font-size:10px}}
 
 .checkout-grid [hidden]{display:none!important}
+
+/* Experiencia de compra mobile-first: acceso persistente al carrito */
+.cart-drinks-link{display:inline-flex;align-items:center;margin:14px 0 4px;padding:10px 13px;border:1px dashed #C5A77D;border-radius:8px;color:#79532d;font-size:11px;font-weight:600}
+.cart-drinks-link:hover{background:#F5E9D5}
+.floating-cart{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,calc(100% - 28px));min-height:62px;padding:9px 15px;display:flex;align-items:center;gap:12px;border:1px solid #D9C3A4;border-radius:15px;background:#302011;color:#FFF8EC;box-shadow:0 10px 35px #30201145;cursor:pointer;text-align:left;transition:transform .2s,box-shadow .2s}
+.floating-cart:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 14px 38px #30201155}
+.floating-cart-icon{font-size:20px}.floating-cart-copy{display:grid;line-height:1.25;flex:1}.floating-cart-copy strong{font-size:12px}.floating-cart-copy small{font-size:10px;color:#E9D7BD}.floating-cart-total{font-size:13px;color:#F5CC5B;white-space:nowrap}.floating-cart-arrow{font-size:17px;color:#F5CC5B}
+.floating-cart:not(.has-items){opacity:.96}
+body{padding-bottom:88px}
+@media(min-width:801px){.floating-cart{left:auto;right:24px;bottom:22px;transform:none;width:260px}.floating-cart:hover{transform:translateY(-2px)}}
+@media(max-width:600px){.floating-cart{bottom:10px;width:calc(100% - 20px);min-height:60px;border-radius:13px}.cart-drinks-link{width:100%;justify-content:center;text-align:center}.cart-panel{scroll-margin-bottom:90px}}

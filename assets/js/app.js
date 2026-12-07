@@ -29,6 +29,8 @@ const money = value => new Intl.NumberFormat("es-CO",{style:"currency",currency:
 const grid = document.querySelector("#product-grid");
 const toast = document.querySelector("#toast");
 let toastTimer;
+function showDrinkSuggestion(arepa){const modal=document.querySelector('#drink-suggestion');modal.querySelector('[data-suggestion-title]').textContent='¡'+arepa.name+' elegida!';modal.hidden=false;document.body.classList.add('dialog-open');}
+function closeDrinkSuggestion(){document.querySelector('#drink-suggestion').hidden=true;document.body.classList.remove('dialog-open');}
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
 function renderProducts(category="all"){
   const visible=products.filter(p=>category==="all"||p.category===category);
@@ -41,6 +43,7 @@ document.querySelectorAll(".category-tab").forEach(button=>button.addEventListen
 grid.addEventListener("click",event=>{
   const button=event.target.closest("[data-product]");if(!button)return;
   const product=products.find(item=>item.id===button.dataset.product);
+  if(product.category==="arepas"){showDrinkSuggestion(product);return;}
   notify(product.drink?`¿Se te antoja ${product.name}? Consultamos disponibilidad y, si hace falta, te ayudamos a conseguirla.`:product.price?`${product.name} estará disponible para agregar al pedido próximamente.`:`Consulta el precio de ${product.name} por WhatsApp.`);
 });
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
@@ -49,4 +52,6 @@ const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
 nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
 document.querySelector("#year").textContent=new Date().getFullYear();
+document.querySelector('#drink-suggestion').addEventListener('click',event=>{if(event.target.closest('[data-close-suggestion]')){closeDrinkSuggestion();return;}const choice=event.target.closest('[data-suggested-drink]');if(choice){const drink=products.find(item=>item.id===choice.dataset.suggestedDrink);closeDrinkSuggestion();document.querySelector('[data-category="bebidas"]').click();notify(drink.name+': consultamos disponibilidad y, si hace falta, te ayudamos a conseguirla.');}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrinkSuggestion();});
 renderProducts();

@@ -8,6 +8,22 @@ const products = [
   {id:"jamon-queso",name:"Jamón y queso",description:"Jamón cocido y queso fundido.",price:8000,category:"arepas",tag:"CLÁSICA"},
   {id:"patacon",name:"Patacón",description:"Carne desmechada o pollo, salsas, queso, jamón y lechuga.",price:null,category:"otros",tag:"PARA COMPARTIR"},
   {id:"salchipapa",name:"Salchipapa",description:"Papas fritas, salchicha, salsas, queso y maíz.",price:null,category:"otros",tag:"ANTOJO"}
+,
+  {id:"cocacola",name:"Coca-Cola",description:"Gaseosa clásica. Consulta presentación y disponibilidad.",price:null,category:"bebidas",tag:"CLÁSICA",drink:true},
+  {id:"cocacola-zero",name:"Coca-Cola Zero",description:"Todo el sabor, sin azúcar. Consulta disponibilidad.",price:null,category:"bebidas",tag:"SIN AZÚCAR",drink:true},
+  {id:"pepsi",name:"Pepsi",description:"Gaseosa cola. Consulta presentación y disponibilidad.",price:null,category:"bebidas",tag:"COLA",drink:true},
+  {id:"colombiana",name:"Colombiana",description:"La tradicional kola roja colombiana.",price:null,category:"bebidas",tag:"TRADICIONAL",drink:true},
+  {id:"manzana",name:"Manzana Postobón",description:"Gaseosa sabor a manzana.",price:null,category:"bebidas",tag:"FRUTAL",drink:true},
+  {id:"uva",name:"Uva Postobón",description:"Gaseosa sabor a uva.",price:null,category:"bebidas",tag:"FRUTAL",drink:true},
+  {id:"naranja",name:"Naranja Postobón",description:"Gaseosa sabor a naranja.",price:null,category:"bebidas",tag:"FRUTAL",drink:true},
+  {id:"kola-roman",name:"Kola Román",description:"Gaseosa tradicional de sabor característico.",price:null,category:"bebidas",tag:"TRADICIONAL",drink:true},
+  {id:"sprite",name:"Sprite",description:"Gaseosa lima-limón.",price:null,category:"bebidas",tag:"LIMA-LIMÓN",drink:true},
+  {id:"7up",name:"7UP",description:"Gaseosa refrescante lima-limón.",price:null,category:"bebidas",tag:"LIMA-LIMÓN",drink:true},
+  {id:"bretaña",name:"Bretaña",description:"Agua gasificada. Consulta presentación.",price:null,category:"bebidas",tag:"CON GAS",drink:true},
+  {id:"pony-malta",name:"Pony Malta",description:"Bebida de malta.",price:null,category:"bebidas",tag:"MALTA",drink:true},
+  {id:"agua",name:"Agua",description:"Agua embotellada. Consulta presentación.",price:null,category:"bebidas",tag:"HIDRATACIÓN",drink:true},
+  {id:"jugos",name:"Jugos",description:"Pregunta por sabores y presentaciones disponibles.",price:null,category:"bebidas",tag:"FRUTALES",drink:true},
+  {id:"te-frio",name:"Té frío",description:"Consulta marcas, sabores y presentaciones.",price:null,category:"bebidas",tag:"REFRESCANTE",drink:true},
 ];
 const money = value => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(value);
 const grid = document.querySelector("#product-grid");
@@ -16,7 +32,7 @@ let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
 function renderProducts(category="all"){
   const visible=products.filter(p=>category==="all"||p.category===category);
-  grid.innerHTML=visible.map((p,index)=>`<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art"><span class="art-label">${p.tag}</span></div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="product-price">${p.price?money(p.price):"Consultar"}</span></div><p>${p.description}</p><button class="add-button" data-product="${p.id}">${p.price?"＋ AGREGAR AL PEDIDO":"CONSULTAR PRECIO ↗"}</button></div></article>`).join("");
+  grid.innerHTML=visible.map((p,index)=>`<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art"><span class="art-label">${p.tag}</span></div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="product-price">${p.price?money(p.price):"Consultar"}</span></div><p>${p.description}</p><button class="add-button" data-product="${p.id}">${p.price?"＋ AGREGAR AL PEDIDO":p.drink?"CONSULTAR / CONSEGUIR ↗":"CONSULTAR PRECIO ↗"}</button></div></article>`).join("");
 }
 document.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{
   document.querySelectorAll(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false")});
@@ -25,7 +41,7 @@ document.querySelectorAll(".category-tab").forEach(button=>button.addEventListen
 grid.addEventListener("click",event=>{
   const button=event.target.closest("[data-product]");if(!button)return;
   const product=products.find(item=>item.id===button.dataset.product);
-  notify(product.price?`${product.name} estará disponible para agregar al pedido próximamente.`:`Consulta el precio de ${product.name} por WhatsApp.`);
+  notify(product.drink?`¿Se te antoja ${product.name}? Consultamos disponibilidad y, si hace falta, te ayudamos a conseguirla.`:product.price?`${product.name} estará disponible para agregar al pedido próximamente.`:`Consulta el precio de ${product.name} por WhatsApp.`);
 });
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));

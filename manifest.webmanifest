@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Mi Arepera | El Sabor Criollo",
+  "short_name": "Mi Arepera",
+  "description": "Consulta el menú y arma tu pedido en Arepera El Sabor Criollo.",
+  "lang": "es-CO",
+  "start_url": "./menu.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F0E4D0",
+  "theme_color": "#F0E4D0",
+  "icons": [
+    {
+      "src": "./assets/images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

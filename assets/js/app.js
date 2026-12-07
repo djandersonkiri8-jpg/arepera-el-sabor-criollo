@@ -42,6 +42,7 @@ const drinkPresentations={
  "te-frio":["200 ml","250 ml","300 ml","500 ml","1 L","1.5 L"]
 };
 const CART_STORAGE_KEY="arepera_el_sabor_criollo_cart_v1";
+const CHEESE_ADDON_PRICE=1000;
 const money=value=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(value);
 function cartItemKey(id,presentation="",extras=[]){return [id,presentation,...extras].join("::");}
 function loadCart(){
@@ -51,7 +52,7 @@ function loadCart(){
     return new Map(saved.flatMap(item=>{
       const product=products.find(product=>product.id===item.id),quantity=Number(item.quantity),presentation=item.presentation||"",extras=Array.isArray(item.extras)?item.extras:[];
       const key=cartItemKey(item.id,presentation,extras);
-      return product&&Number.isInteger(quantity)&&quantity>0?[[key,{key,id:product.id,name:product.name,price:product.price,quantity,presentation,extras}]]:[];
+      return product&&Number.isInteger(quantity)&&quantity>0?[[key,{key,id:product.id,name:product.name,price:product.price,quantity,presentation,extras,addonTotal:extras.includes("Queso adicional")?CHEESE_ADDON_PRICE:0}]]:[];
     }));
   }catch(error){return new Map();}
 }
@@ -61,7 +62,7 @@ function updateFloatingCart(){
   const count=[...cart.values()].reduce((sum,item)=>sum+item.quantity,0);
   const countNode=document.querySelector("#floating-cart-count"),totalNode=document.querySelector("#floating-cart-total"),button=document.querySelector("#floating-cart");
   if(countNode)countNode.textContent=count;
-  if(totalNode)totalNode.textContent=money([...cart.values()].reduce((sum,item)=>sum+(item.price||0)*item.quantity,0));
+  if(totalNode)totalNode.textContent=money([...cart.values()].reduce((sum,item)=>sum+((item.price||0)+(item.addonTotal||0))*item.quantity,0));
   if(button)button.classList.toggle("has-items",count>0);
 }
 function notify(message){
@@ -74,7 +75,7 @@ function renderProducts(category="all"){
   const grid=document.querySelector("#product-grid");
   if(!grid)return;
   const visible=products.filter(product=>category==="all"||product.category===category);
-  grid.innerHTML=visible.map((product,index)=>{const presentations=drinkPresentations[product.id];return `<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art">${product.image?`<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy">`:""}<span class="art-label">${product.tag}</span></div><div class="product-info"><div class="product-top"><h3>${product.name}</h3><span class="product-price">${product.price?money(product.price):"Consultar"}</span></div><p>${product.description}</p>${presentations?`<label class="presentation-field"><span>Presentación / sabor</span><div class="presentation-options" data-presentation-for="${product.id}">${presentations.map((size,i)=>`<button type="button" class="presentation-chip${i===0?" is-selected":""}" data-presentation="${size}" aria-pressed="${i===0?"true":"false"}">${size}</button>`).join("")}</div></label>`:""}${product.category==="arepas"?`<label class="addon-toggle"><input type="checkbox" data-addon-for="${product.id}" value="Queso adicional"><span class="addon-checkmark"></span><span>Agregar queso adicional</span><small>Precio por confirmar</small></label>`:""}<button class="add-button" data-product="${product.id}">＋ AGREGAR AL PEDIDO</button></div></article>`}).join("");
+  grid.innerHTML=visible.map((product,index)=>{const presentations=drinkPresentations[product.id];return `<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art">${product.image?`<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy">`:""}<span class="art-label">${product.tag}</span></div><div class="product-info"><div class="product-top"><h3>${product.name}</h3><span class="product-price">${product.price?money(product.price):"Consultar"}</span></div><p>${product.description}</p>${presentations?`<label class="presentation-field"><span>Presentación / sabor</span><div class="presentation-options" data-presentation-for="${product.id}">${presentations.map((size,i)=>`<button type="button" class="presentation-chip${i===0?" is-selected":""}" data-presentation="${size}" aria-pressed="${i===0?"true":"false"}">${size}</button>`).join("")}</div></label>`:""}${product.category==="arepas"?`<label class="addon-toggle"><input type="checkbox" data-addon-for="${product.id}" value="Queso adicional"><span class="addon-checkmark"></span><span>Agregar queso adicional</span><small>+ ${money(CHEESE_ADDON_PRICE)}</small></label>`:""}<button class="add-button" data-product="${product.id}">＋ AGREGAR AL PEDIDO</button></div></article>`}).join("");
 }
 document.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{
   document.querySelectorAll(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false");});
@@ -87,7 +88,7 @@ document.querySelector("#product-grid")?.addEventListener("click",event=>{
   const selector=document.querySelector(`[data-presentation-for="${product.id}"]`),presentation=selector?.querySelector(".presentation-chip.is-selected")?.dataset.presentation||"";
   const addon=document.querySelector(`[data-addon-for="${product.id}"]`),extras=addon?.checked?[addon.value]:[];
   const key=cartItemKey(product.id,presentation,extras),current=cart.get(key);
-  if(current)current.quantity++;else cart.set(key,{key,id:product.id,name:product.name,price:product.price,quantity:1,presentation,extras});
+  if(current)current.quantity++;else cart.set(key,{key,id:product.id,name:product.name,price:product.price,quantity:1,presentation,extras,addonTotal:extras.includes("Queso adicional")?CHEESE_ADDON_PRICE:0});
   if(addon)addon.checked=false;
   saveCart();updateFloatingCart();notify(product.name+(presentation?" · "+presentation:"")+(extras.length?" · con queso adicional":"")+" agregado al pedido.");
 });

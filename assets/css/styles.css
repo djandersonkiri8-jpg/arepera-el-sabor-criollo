@@ -186,3 +186,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .addon-toggle input:focus-visible+.addon-checkmark{outline:2px solid #D5A34D;outline-offset:3px}
 .addon-toggle small{margin-left:auto;color:#8A6745;font-size:9px;font-weight:600;white-space:nowrap}
 @media(max-width:480px){.addon-toggle{gap:7px;padding:9px;font-size:10px}.addon-toggle small{font-size:8px}}
+
+
+/* Gestión del adicional desde el carrito */
+.checkout-extra{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.checkout-remove-extra{border:0;background:transparent;color:#9B4B32;text-decoration:underline;font:700 10px var(--sans);cursor:pointer;padding:2px 0}
+.checkout-remove-extra:hover{color:#6E2818}

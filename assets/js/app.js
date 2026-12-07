@@ -38,7 +38,7 @@ const drinkPresentations={
  "bretaña":["250 ml","300 ml","350 ml","1.5 L","2.5 L"],
  "pony-malta":["200 ml","330 ml","1 L","1.5 L","2 L"],
  "agua":["300 ml","600 ml","1 L","1.5 L","3.125 L","5 L"],
- "jugos":["Consultar presentación"],
+ "jugos":["Hit Mango","Hit Mora","Hit Naranja","Hit Piña","Hit Frutas Tropicales"],
  "te-frio":["200 ml","250 ml","300 ml","500 ml","1 L","1.5 L"]
 };
 const CART_STORAGE_KEY="arepera_el_sabor_criollo_cart_v1";
@@ -74,16 +74,17 @@ function renderProducts(category="all"){
   const grid=document.querySelector("#product-grid");
   if(!grid)return;
   const visible=products.filter(product=>category==="all"||product.category===category);
-  grid.innerHTML=visible.map((product,index)=>{const presentations=drinkPresentations[product.id];return `<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art">${product.image?`<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy">`:""}<span class="art-label">${product.tag}</span></div><div class="product-info"><div class="product-top"><h3>${product.name}</h3><span class="product-price">${product.price?money(product.price):"Consultar"}</span></div><p>${product.description}</p>${presentations?`<label class="presentation-field"><span>Presentación</span><select class="presentation-select" data-presentation-for="${product.id}">${presentations.map(size=>`<option value="${size}">${size==="Consultar presentación"?size:size}</option>`).join("")}</select></label>`:""}<button class="add-button" data-product="${product.id}">＋ AGREGAR AL PEDIDO</button></div></article>`}).join("");
+  grid.innerHTML=visible.map((product,index)=>{const presentations=drinkPresentations[product.id];return `<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art">${product.image?`<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy">`:""}<span class="art-label">${product.tag}</span></div><div class="product-info"><div class="product-top"><h3>${product.name}</h3><span class="product-price">${product.price?money(product.price):"Consultar"}</span></div><p>${product.description}</p>${presentations?`<label class="presentation-field"><span>Presentación</span><div class="presentation-options" data-presentation-for="${product.id}">${presentations.map((size,i)=>`<button type="button" class="presentation-chip${i===0?" is-selected":""}" data-presentation="${size}" aria-pressed="${i===0?"true":"false"}">${size}</button>`).join("")}</div></label>`:""}<button class="add-button data-product="${product.id}">＋ AGREGAR AL PEDIDO</button></div></article>`}).join("");
 }
 document.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{
   document.querySelectorAll(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false");});
   button.classList.add("active");button.setAttribute("aria-selected","true");renderProducts(button.dataset.category);
 }));
 document.querySelector("#product-grid")?.addEventListener("click",event=>{
+  const chip=event.target.closest(".presentation-chip");if(chip){const group=chip.closest(".presentation-options");group.querySelectorAll(".presentation-chip").forEach(option=>{const selected=option===chip;option.classList.toggle("is-selected",selected);option.setAttribute("aria-pressed",String(selected));});return;}
   const button=event.target.closest("[data-product]");if(!button)return;
   const product=products.find(item=>item.id===button.dataset.product);if(!product)return;
-  const selector=document.querySelector(`[data-presentation-for="${product.id}"]`),presentation=selector?selector.value:"";
+  const selector=document.querySelector(`[data-presentation-for="${product.id}"]`),presentation=selector?.querySelector(".presentation-chip.is-selected")?.dataset.presentation||"";
   const key=cartItemKey(product.id,presentation),current=cart.get(key);
   if(current)current.quantity++;else cart.set(key,{key,id:product.id,name:product.name,price:product.price,quantity:1,presentation});
   saveCart();updateFloatingCart();notify(product.name+(presentation?" · "+presentation:"")+" agregado al pedido.");

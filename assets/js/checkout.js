@@ -4,7 +4,7 @@ const PRODUCTS={
 const KEY="arepera_el_sabor_criollo_cart_v1";
 const money=value=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(value);
 function itemKey(id,presentation="",extras=[]){return [id,presentation,...extras].join("::");}
-function readCart(){try{const data=JSON.parse(localStorage.getItem(KEY)||"[]");return new Map(data.flatMap(row=>{const p=PRODUCTS[row.id],q=Number(row.quantity),presentation=row.presentation||"",key=itemKey(row.id,presentation);return p&&Number.isInteger(q)&&q>0?[[key,{key,id:row.id,name:p.name,price:p.price,quantity:q,presentation}]]:[]}));}catch(error){return new Map();}}
+function readCart(){try{const data=JSON.parse(localStorage.getItem(KEY)||"[]");return new Map(data.flatMap(row=>{const p=PRODUCTS[row.id],q=Number(row.quantity),presentation=row.presentation||"",extras=Array.isArray(row.extras)?row.extras:[],key=itemKey(row.id,presentation,extras);return p&&Number.isInteger(q)&&q>0?[[key,{key,id:row.id,name:p.name,price:p.price,quantity:q,presentation,extras}]]:[]}));}catch(error){return new Map();}}
 const cart=readCart();
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...cart.values()].map(({id,quantity,presentation,extras})=>({id,quantity,...(presentation?{presentation}:{}),...(extras?.length?{extras}:{})}))));}catch(error){}}
 function render(){

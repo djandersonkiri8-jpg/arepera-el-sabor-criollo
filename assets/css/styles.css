@@ -168,3 +168,21 @@ html,body{max-width:100%;overflow-x:hidden}
 .presentation-chip.is-selected{background:#302216;border-color:#302216;color:#fff4df;box-shadow:0 3px 10px rgba(48,34,22,.16)}
 .presentation-chip:focus-visible{outline:2px solid #d5a34d;outline-offset:3px}
 @media(max-width:480px){.presentation-options{gap:6px}.presentation-chip{padding:8px 11px;min-height:34px;font-size:10px}}
+
+
+/* Inicio: fotografías gastronómicas en portada y bloque destacado */
+.home-hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:2px}
+.home-promo-feature{padding:0;background:#302011}
+.home-promo-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.88}
+.promo-image-caption{position:absolute;z-index:2;bottom:16px;left:16px;padding:8px 12px;background:#302011df;color:#FFF8EC;font-size:9px;font-weight:800;letter-spacing:.16em}
+.home-promo-feature:before,.home-promo-feature:after{z-index:1;pointer-events:none;border-color:#FFF8EC55}
+
+/* Selector de queso adicional en cada arepa */
+.addon-toggle{display:flex;align-items:center;gap:9px;margin:12px 0 15px;padding:10px 12px;border:1px solid #D9C3A4;border-radius:10px;background:#FFF9EF;color:#50351d;font-size:11px;font-weight:700;cursor:pointer}
+.addon-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.addon-checkmark{width:18px;height:18px;flex:0 0 18px;border:1px solid #B99A70;border-radius:5px;background:#fff;display:grid;place-items:center}
+.addon-toggle input:checked+.addon-checkmark{background:#302011;border-color:#302011}
+.addon-toggle input:checked+.addon-checkmark:after{content:"✓";color:#FFF8EC;font-size:12px;font-weight:800}
+.addon-toggle input:focus-visible+.addon-checkmark{outline:2px solid #D5A34D;outline-offset:3px}
+.addon-toggle small{margin-left:auto;color:#8A6745;font-size:9px;font-weight:600;white-space:nowrap}
+@media(max-width:480px){.addon-toggle{gap:7px;padding:9px;font-size:10px}.addon-toggle small{font-size:8px}}

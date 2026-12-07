@@ -147,3 +147,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .checkout-page .checkout-whatsapp:focus-visible,
 .checkout-page .checkout-back:focus-visible{outline:3px solid #AC611D;outline-offset:3px}
 .checkout-page .checkout-fields [hidden]{display:none!important}
+
+
+/* Fotografías reales generadas para las arepas del menú */
+.product-art{position:relative;overflow:hidden}
+.product-art .product-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.product-art:before,.product-art:after{pointer-events:none}
+.product-art .art-label{position:absolute;z-index:2;top:12px;left:12px}

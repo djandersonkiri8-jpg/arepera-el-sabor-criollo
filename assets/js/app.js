@@ -38,7 +38,22 @@ document.querySelectorAll(".category-tab").forEach(button=>button.addEventListen
   document.querySelectorAll(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false")});
   button.classList.add("active");button.setAttribute("aria-selected","true");renderProducts(button.dataset.category);
 }));
-const cart=new Map();
+const CART_STORAGE_KEY="arepera_el_sabor_criollo_cart_v1";
+function loadSavedCart(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");
+    if(!Array.isArray(saved))return new Map();
+    return new Map(saved.flatMap(item=>{
+      const product=products.find(product=>product.id===item.id);
+      const quantity=Number(item.quantity);
+      if(!product||!Number.isInteger(quantity)||quantity<1)return [];
+      return [[product.id,{id:product.id,name:product.name,price:product.price,quantity}]];
+    }));
+  }catch(error){
+    return new Map();
+  }
+}
+const cart=loadSavedCart();
 const cartItems=document.querySelector("#cart-items");
 function renderCart(){
   const entries=[...cart.values()];
@@ -51,6 +66,7 @@ function renderCart(){
   const total=entries.reduce((sum,item)=>sum+(item.price||0)*item.quantity,0);
   document.querySelector("#cart-total").textContent=money(total);
   document.querySelector("#cart-pending").hidden=!entries.some(item=>item.price===null);
+  try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(entries.map(({id,quantity})=>({id,quantity}))));}catch(error){}
 }
 function addToCart(product){
   const current=cart.get(product.id);

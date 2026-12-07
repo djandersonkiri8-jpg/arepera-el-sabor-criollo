@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F0E4D0">
+  <meta name="description" content="Explora las arepas, antojos y bebidas de Arepera El Sabor Criollo en Provenza, Bucaramanga.">
+  <title>Menú | Arepera El Sabor Criollo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> DOMICILIO GRATIS EN PROVENZA <span class="announcement-separator">·</span> 5:00 P. M. — 11:00 P. M.</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Arepera El Sabor Criollo, inicio"><img class="brand-logo" src="assets/images/logo-arepera.png" alt="Logo de Arepera Criolla"><span class="brand-copy"><strong>EL SABOR CRIOLLO</strong><small>AREPERA · PROVENZA</small></span></a>
+    <nav class="desktop-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="menu.html" aria-current="page">Nuestro menú</a><a href="checkout.html">Mi pedido</a></nav>
+    <a class="header-cta" href="checkout.html">Mi pedido <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <main>
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span></span> PREPARADO PARA TI</p><h1>Un menú para<br><em>antojarse.</em></h1></div><p class="section-intro">Clásicos que nunca fallan y combinaciones que siempre provocan. Elige tus favoritos y agrégalos a tu pedido.</p></div>
+      <div class="menu-toolbar reveal"><div class="category-tabs" role="tablist" aria-label="Categorías del menú"><button class="category-tab active" data-category="all" role="tab" aria-selected="true">Todo <span>24</span></button><button class="category-tab" data-category="arepas" role="tab" aria-selected="false">Arepas <span>07</span></button><button class="category-tab" data-category="otros" role="tab" aria-selected="false">Otros antojos <span>02</span></button><button class="category-tab" data-category="bebidas" role="tab" aria-selected="false">Bebidas <span>15</span></button></div><span class="menu-note">PRECIOS EN PESOS COLOMBIANOS</span></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="menu-bottom reveal"><span>¿Ya sabes qué se te antoja?</span><a class="button button-outline" href="checkout.html">Ver mi pedido <span>↗</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><img class="brand-logo brand-logo-footer" src="assets/images/logo-arepera.png" alt="Logo de Arepera Criolla"><span class="brand-copy"><strong>AREPERA CRIOLLA</strong><small>EL SABOR AUTÉNTICO DE VENEZUELA</small></span></a><p>El auténtico sabor criollo.</p><span>© <span id="year"></span> AREPERA EL SABOR CRIOLLO</span></footer>
+  <button class="floating-cart" id="floating-cart" type="button" aria-label="Ver carrito"><span class="floating-cart-icon">🛒</span><span class="floating-cart-copy"><strong>Ver mi pedido</strong><small><span id="floating-cart-count">0</span> productos</small></span><strong class="floating-cart-total" id="floating-cart-total">$ 0</strong><span class="floating-cart-arrow">↗</span></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

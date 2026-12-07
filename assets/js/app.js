@@ -34,18 +34,54 @@ function closeDrinkSuggestion(){document.querySelector('#drink-suggestion').hidd
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
 function renderProducts(category="all"){
   const visible=products.filter(p=>category==="all"||p.category===category);
-  grid.innerHTML=visible.map((p,index)=>`<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art"><span class="art-label">${p.tag}</span></div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="product-price">${p.price?money(p.price):"Consultar"}</span></div><p>${p.description}</p><button class="add-button" data-product="${p.id}">${p.price?"＋ AGREGAR AL PEDIDO":p.drink?"CONSULTAR / CONSEGUIR ↗":"CONSULTAR PRECIO ↗"}</button></div></article>`).join("");
+  grid.innerHTML=visible.map((p,index)=>`<article class="product-card" style="animation-delay:${index*65}ms"><div class="product-art"><span class="art-label">${p.tag}</span></div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="product-price">${p.price?money(p.price):"Consultar"}</span></div><p>${p.description}</p><button class="add-button" data-product="${p.id}">${p.price?"＋ AGREGAR AL PEDIDO":"＋ AGREGAR / CONFIRMAR PRECIO"}</button></div></article>`).join("");
 }
 document.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{
   document.querySelectorAll(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false")});
   button.classList.add("active");button.setAttribute("aria-selected","true");renderProducts(button.dataset.category);
 }));
+const cart=new Map();
+const cartItems=document.querySelector("#cart-items");
+function renderCart(){
+  const entries=[...cart.values()];
+  document.querySelector("#cart-count").textContent="("+entries.reduce((sum,item)=>sum+item.quantity,0)+")";
+  cartItems.innerHTML=entries.length?entries.map(item=>`<div class="cart-line"><div class="cart-line-copy"><strong>${item.name}</strong><small>${item.price?money(item.price):"Precio por confirmar"}</small></div><div class="quantity-control"><button type="button" data-qty="${item.id}" data-change="-1" aria-label="Quitar una unidad">−</button><span>${item.quantity}</span><button type="button" data-qty="${item.id}" data-change="1" aria-label="Agregar una unidad">+</button></div><strong class="cart-line-total">${item.price?money(item.price*item.quantity):"Por confirmar"}</strong></div>`).join(""):'<p class="cart-empty">Todavía no has agregado productos. Explora el menú y toca “Agregar al pedido”.</p>';
+  const total=entries.reduce((sum,item)=>sum+(item.price||0)*item.quantity,0);
+  document.querySelector("#cart-total").textContent=money(total);
+  document.querySelector("#cart-pending").hidden=!entries.some(item=>item.price===null);
+}
+function addToCart(product){
+  const current=cart.get(product.id);
+  if(current)current.quantity++;else cart.set(product.id,{id:product.id,name:product.name,price:product.price,quantity:1});
+  renderCart();notify(product.price?product.name+" agregado al pedido.":"Agregado. El restaurante confirmará su precio.");
+}
 grid.addEventListener("click",event=>{
   const button=event.target.closest("[data-product]");if(!button)return;
-  const product=products.find(item=>item.id===button.dataset.product);
-  if(product.category==="arepas"){showDrinkSuggestion(product);return;}
-  notify(product.drink?`¿Se te antoja ${product.name}? Consultamos disponibilidad y, si hace falta, te ayudamos a conseguirla.`:product.price?`${product.name} estará disponible para agregar al pedido próximamente.`:`Consulta el precio de ${product.name} por WhatsApp.`);
+  const product=products.find(item=>item.id===button.dataset.product);if(!product)return;
+  addToCart(product);
+  if(product.category==="arepas")showDrinkSuggestion(product);
 });
+cartItems.addEventListener("click",event=>{
+  const button=event.target.closest("[data-qty]");if(!button)return;
+  const item=cart.get(button.dataset.qty);if(!item)return;
+  item.quantity+=Number(button.dataset.change);if(item.quantity<=0)cart.delete(item.id);renderCart();
+});
+document.querySelector("#clear-cart").addEventListener("click",()=>{cart.clear();renderCart();});
+const methodSelect=document.querySelector("#order-method");
+methodSelect.addEventListener("change",()=>{document.querySelector("#address-field").hidden=methodSelect.value!=="Domicilio";});
+document.querySelector("#send-whatsapp").addEventListener("click",()=>{
+  const entries=[...cart.values()];
+  if(!entries.length){notify("Agrega al menos un producto antes de enviar el pedido.");return;}
+  const name=document.querySelector("#customer-name").value.trim(),method=methodSelect.value;
+  const address=document.querySelector("#customer-address").value.trim(),notes=document.querySelector("#order-notes").value.trim();
+  if(!name){notify("Escribe tu nombre para identificar el pedido.");document.querySelector("#customer-name").focus();return;}
+  if(method==="Domicilio"&&!address){notify("Escribe la dirección de entrega.");document.querySelector("#customer-address").focus();return;}
+  const subtotal=entries.reduce((sum,item)=>sum+(item.price||0)*item.quantity,0),pending=entries.some(item=>item.price===null);
+  const lines=entries.map(item=>`• ${item.quantity} x ${item.name} — ${item.price?money(item.price*item.quantity):"precio por confirmar"}`);
+  const message=["¡Hola! Quiero hacer este pedido en Arepera El Sabor Criollo:","",...lines,"",`Subtotal de productos con precio: ${money(subtotal)}`,...(pending?["Hay productos con precio pendiente de confirmación."]:[]),`Nombre: ${name}`,`Entrega: ${method}`,...(method==="Domicilio"?[`Dirección: ${address}`]:[]),...(notes?[`Nota: ${notes}`]:[]),"","Quedo atento(a) a la confirmación. ¡Gracias!"].join("\n");
+  window.open("https://wa.me/573162753293?text="+encodeURIComponent(message),"_blank","noopener");
+});
+renderCart();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".desktop-nav");

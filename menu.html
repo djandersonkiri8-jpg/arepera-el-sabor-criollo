@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F0E4D0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Arepera">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/images/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/images/logo-arepera.png">
   <meta name="description" content="Explora las arepas, antojos y bebidas de Arepera El Sabor Criollo en Provenza, Bucaramanga.">
   <title>Menú | Arepera El Sabor Criollo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,5 +36,10 @@
   <footer class="site-footer"><a class="brand" href="index.html"><img class="brand-logo brand-logo-footer" src="assets/images/logo-arepera.png" alt="Logo de Arepera Criolla"><span class="brand-copy"><strong>AREPERA CRIOLLA</strong><small>EL SABOR AUTÉNTICO DE VENEZUELA</small></span></a><p>El auténtico sabor criollo.</p><span>© <span id="year"></span> AREPERA EL SABOR CRIOLLO</span></footer>
   <button class="floating-cart" id="floating-cart" type="button" aria-label="Ver carrito"><span class="floating-cart-icon">🛒</span><span class="floating-cart-copy"><strong>Ver mi pedido</strong><small><span id="floating-cart-count">0</span> productos</small></span><strong class="floating-cart-total" id="floating-cart-total">$ 0</strong><span class="floating-cart-arrow">↗</span></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("No se pudo activar el modo app:", error)));
+    }
+  </script>
 </body>
 </html>
